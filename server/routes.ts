@@ -28,7 +28,6 @@ export async function registerRoutes(
 
   app.patch("/api/workers/:id", async (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
-    // Add logic to check if user is admin or the worker themselves
     const updated = await storage.updateWorker(parseInt(req.params.id), req.body);
     res.json(updated);
   });

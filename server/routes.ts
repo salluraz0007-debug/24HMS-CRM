@@ -21,7 +21,7 @@ export async function registerRoutes(
     if (!req.isAuthenticated()) return res.sendStatus(401);
     const worker = await storage.createWorker({
       ...req.body,
-      userId: req.user!.id
+      userId: (req.user as any).id
     });
     res.status(201).json(worker);
   });
@@ -42,7 +42,7 @@ export async function registerRoutes(
   app.get(api.video.list.path, async (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
     // Simplify: return all if admin, or specific if client
-    const access = await storage.getVideoAccess(req.user!.id);
+    const access = await storage.getVideoAccess((req.user as any).id);
     res.json(access);
   });
 

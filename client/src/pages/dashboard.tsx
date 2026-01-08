@@ -4,6 +4,7 @@ import { StatsCard } from "@/components/stats-card";
 import { Users, UserCheck, Clock, AlertTriangle } from "lucide-react";
 import { WorkerCard } from "@/components/worker-card";
 import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
 
 export default function Dashboard() {
   const { user } = useAuth();

@@ -50,30 +50,53 @@ export default function Dashboard() {
 
     return (
       <div className="space-y-8">
-        <div>
-          <h1 className="text-3xl font-display font-bold text-primary">Admin Dashboard</h1>
-          <p className="text-muted-foreground mt-1">System overview and stats</p>
+        <div className="flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-display font-bold text-primary">System Control Center</h1>
+            <p className="text-muted-foreground mt-1">Manage workers, clients, and platform security</p>
+          </div>
+          <Button variant="outline" className="gap-2">
+            <Users className="w-4 h-4" />
+            Add New Staff
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <StatsCard title="Total Workers" value={workers.length} icon={Users} trend="+12%" trendUp />
-          <StatsCard title="Verified IDs" value={verifiedWorkers} icon={UserCheck} />
-          <StatsCard title="Pending Verification" value={pendingWorkers} icon={Clock} trend="Needs Action" />
-          <StatsCard title="Background Clear" value={bgChecked} icon={AlertTriangle} trendUp />
+          <StatsCard title="Platform Staff" value={workers.length} icon={Users} trend="+12%" trendUp />
+          <StatsCard title="Identity Verified" value={verifiedWorkers} icon={UserCheck} />
+          <StatsCard title="Pending Checks" value={pendingWorkers} icon={Clock} trend="Needs Action" />
+          <StatsCard title="Clear History" value={bgChecked} icon={AlertTriangle} trendUp />
         </div>
 
-        <div className="mt-8">
-          <h2 className="text-xl font-bold mb-4">Recent Registrations</h2>
-          <div className="bg-card rounded-xl border shadow-sm overflow-hidden">
-            <div className="p-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+          <div className="lg:col-span-2">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold">Recent Staff Registrations</h2>
+              <Button variant="link" size="sm" onClick={() => setLocation('/verify')}>View All</Button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {workers.slice(0, 4).map(w => (
                 <WorkerCard 
                   key={w.id} 
                   worker={w} 
-                  actionLabel="Verify" 
+                  actionLabel="Run Verification" 
                   onAction={() => setLocation(`/verify`)} 
                 />
               ))}
+            </div>
+          </div>
+          
+          <div className="space-y-6">
+            <h2 className="text-xl font-bold">Quick Actions</h2>
+            <div className="bg-card rounded-xl border p-4 space-y-3">
+              <Button className="w-full justify-start gap-3" variant="ghost">
+                <UserCheck className="w-4 h-4" />
+                Audit Logs
+              </Button>
+              <Button className="w-full justify-start gap-3" variant="ghost">
+                <Clock className="w-4 h-4" />
+                Schedule Interviews
+              </Button>
             </div>
           </div>
         </div>

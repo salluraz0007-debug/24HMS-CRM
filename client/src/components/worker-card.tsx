@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, Star, ShieldCheck } from "lucide-react";
 import type { Worker } from "@shared/routes";
 
 interface WorkerCardProps {
@@ -37,13 +37,13 @@ export function WorkerCard({ worker, onAction, actionLabel, showVerification = t
             </Badge>
             {bgStatus === 'green' && (
               <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-700 animate-in fade-in zoom-in duration-300">
-                <CheckCircle2 className="w-3 h-3 mr-1" />
+                <ShieldCheck className="w-3 h-3 mr-1" />
                 Background Clear
               </Badge>
             )}
             {bgStatus === 'red' && (
               <Badge variant="destructive">
-                <XCircle className="w-3 h-3 mr-1" />
+                <ShieldCheck className="w-3 h-3 mr-1" />
                 Background Failed
               </Badge>
             )}
@@ -58,6 +58,10 @@ export function WorkerCard({ worker, onAction, actionLabel, showVerification = t
             <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
               <MapPin className="w-3 h-3" /> {worker.location}
             </p>
+          </div>
+          <div className="flex items-center gap-1 bg-primary/5 px-2 py-1 rounded-md">
+            <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+            <span className="text-sm font-bold">4.8</span>
           </div>
         </div>
 

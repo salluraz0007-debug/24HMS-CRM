@@ -26,12 +26,12 @@ export default function Home() {
               Background checks included for your peace of mind.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link href="/register">
+              <Link href="/auth">
                 <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8 h-14 rounded-xl">
                   Find a Helper
                 </Button>
               </Link>
-              <Link href="/register">
+              <Link href="/auth">
                 <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/10 text-white text-lg px-8 h-14 rounded-xl">
                   Join as Worker
                 </Button>

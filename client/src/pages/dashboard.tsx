@@ -73,7 +73,7 @@ export default function Dashboard() {
           <div className="lg:col-span-2">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-bold">Recent Staff Registrations</h2>
-              <Button variant="link" size="sm" onClick={() => setLocation('/verify')}>View All</Button>
+              <Button variant="ghost" size="sm" onClick={() => setLocation('/verify')}>View All</Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {workers.slice(0, 4).map(w => (

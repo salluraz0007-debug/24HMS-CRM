@@ -1,4 +1,4 @@
-module"nodejs-20", "web", "postgresql-16"]
+modules = ["nodejs-20", "web", "postgresql-16"]
 run = "npm run dev"
 hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
 
@@ -7,6 +7,7 @@ channel = "stable-24_05"
 
 [[ports]]
 localPort = 5000
+externalPort = 80
 
 [env]
 PORT = "5000"
@@ -35,4 +36,4 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm run dev"
-waitFPort = 5000
+waitForPort = 5000
